@@ -15,19 +15,19 @@ namespace GasketWizard.Domain.Nut
         {
             List<ValidationResult> errors =  (List<ValidationResult>)base.Validate(validationContext);
 
-            if (LeftCylinderLength < ThreadLength)
+            if (LeftCylinderLength >= ThreadLength)
             {
-                errors.Add(new ValidationResult("Длина резьбы и не должна превышать длину левого цилиндра!"));
+                errors.Add(new ValidationResult("Длина резьбы не должна быть меньше левого цилиндра!"));
             }
 
-            if (LeftCylinderDiameter <= RightCylinderDiameter)
+            if (LeftCylinderDiameter < RightCylinderDiameter)
             {
-                errors.Add(new ValidationResult("Диаметр левого цилиндра должен быть срого меньше правого!"));
+                errors.Add(new ValidationResult("Диаметр левого цилиндра должен быть либо больше правого, либо ему равным!"));
             }
 
             if (WidthAcrossCorners <= LeftCylinderDiameter)
             {
-                errors.Add(new ValidationResult("Параметр D должен быть превышать диаметр левого цилиндра!"));
+                errors.Add(new ValidationResult("Параметр D должен быть строго больше диаметра левого цилиндра!"));
             }
 
             if (NominalShaftDiameter >= RightCylinderDiameter)
